@@ -5,6 +5,7 @@ dotenv.config({ path: "../.env" });
 
 console.log("DATABASE_URL loaded:", Boolean(process.env.DATABASE_URL));
 
+
 import express, { Request, Response } from "express";
 import cors from "cors";
 import { PrismaClient } from "@prisma/client";

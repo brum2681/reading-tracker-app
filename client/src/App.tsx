@@ -5,6 +5,7 @@ import { Book } from "./types";
 import StudentItem from "./components/StudentItem";
 import StudentEditForm from "./components/StudentEditForm";
 import ReadingItem from "./components/ReadingLogItem";
+import texttospeech, { preloadtts } from "./tts";
 
 const API_BASE = process.env.REACT_APP_API_BASE_URL || "./api"; //"http://localhost:5000/api";
 console.log(API_BASE)
@@ -18,6 +19,7 @@ export default function App() {
   const [editingStudent, setEditingStudent] = useState<Student | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [ttsloading, setttsLoad] = useState<boolean>(true);
 
   useEffect(() => {
     fetchStudents();
@@ -30,6 +32,19 @@ export default function App() {
   useEffect(() => {
     fetchBookLog();
   }, []);
+
+  useEffect(() => {
+    preloadtts().finally(() =>{
+      setttsLoad(false);
+    })
+  })
+
+  const grabbooktitles = async () =>
+  {
+    const title = booklog.map((book) => book.title)
+  }
+
+
 
   const fetchBookLog = async () => {
     try {
@@ -117,6 +132,7 @@ export default function App() {
     <div style={{ fontFamily: "sans-serif", maxWidth: "600px", margin: "20px auto" }}>
       <h2>Student Reading Tracker Directory</h2>
       <p>Live data managed via Neon PostgreSQL & Prisma</p>
+      
 
       {errorMessage && <p style={{ color: "red" }}>{errorMessage}</p>}
 
@@ -126,6 +142,25 @@ export default function App() {
           onSave={handleUpdate}
           onCancel={() => setEditingStudent(null)}
         />
+      )}
+
+      {ttsloading ? (
+        <p>Loading tts...</p>
+      ) : (
+        <ul style={{ paddingLeft: 0 }}>
+        {/*<button onClick={() => texttospeech("hello i am the text to speech voice")}>"hello"</button> {this is a test button to ensure it works*/}
+        <button onClick={() => {
+          const booktitles = booklog.map((book) => book.title)
+          let allbooktitle = "";
+          for(let i = 0; i < booktitles.length; i++)
+          {
+              allbooktitle += booktitles[i] + ", "; //texttospeech(booktitles[i]) + " ";
+          }
+          console.log(allbooktitle)
+          texttospeech("here are all the book titles, " + allbooktitle)
+        }
+        }>read all book titles available in the reading log? (this may take a bit)</button> {/*"hello"</button>*/}
+        </ul>
       )}
 
       {loading ? (
