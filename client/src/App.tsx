@@ -20,6 +20,7 @@ export default function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [ttsloading, setttsLoad] = useState<boolean>(true);
+  
 
   useEffect(() => {
     fetchStudents();
@@ -41,7 +42,16 @@ export default function App() {
 
   const grabbooktitles = async () =>
   {
-    const title = booklog.map((book) => book.title)
+    
+    const booktitles = booklog.map((book) => book.title)
+    let allbooktitle = "";
+    for(let i = 0; i < booktitles.length; i++)
+      {
+        allbooktitle += booktitles[i] + ", "; //texttospeech(booktitles[i]) + " ";
+      }
+      
+      console.log(allbooktitle)
+      texttospeech("here are all the book titles, " + allbooktitle)
   }
 
 
@@ -149,16 +159,7 @@ export default function App() {
       ) : (
         <ul style={{ paddingLeft: 0 }}>
         {/*<button onClick={() => texttospeech("hello i am the text to speech voice")}>"hello"</button> {this is a test button to ensure it works*/}
-        <button onClick={() => {
-          const booktitles = booklog.map((book) => book.title)
-          let allbooktitle = "";
-          for(let i = 0; i < booktitles.length; i++)
-          {
-              allbooktitle += booktitles[i] + ", "; //texttospeech(booktitles[i]) + " ";
-          }
-          console.log(allbooktitle)
-          texttospeech("here are all the book titles, " + allbooktitle)
-        }
+        <button onClick={() => {grabbooktitles()}
         }>read all book titles available in the reading log? (this may take a bit)</button> {/*"hello"</button>*/}
         </ul>
       )}
